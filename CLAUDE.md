@@ -144,3 +144,8 @@ SwiftUI on macOS/iOS, or Compose on Android.
   (`[]`→0, `"1"`→0x97, `"123456789"`→0xF4). Learned: a CRC is the remainder of polynomial division
   over GF(2), where XOR plays the role of subtraction; `UInt8 <<` drops the high bit; the lookup table is
   just the 8 inner steps precomputed per byte value. Next: Step 3 (CRC-32).
+- 2026-11-18: **Step 3 done.** `crc32` (bit-by-bit, reflected, 0xEDB88320, init/xorout 0xFFFFFFFF);
+  6 tests green (`[]`→0, `"a"`→0xE8B7BE43, `"123456789"`→0xCBF43926). Learned: "reflected" = process
+  bits LSB-first (shift right, test bit 0, bit-reversed poly); init 0xFFFFFFFF makes leading zero bytes
+  count; Swift has no implicit integer widening (`UInt32(byte)`). Python's `zlib.crc32` is an
+  independent oracle. Next: Step 4 (frame envelope).
